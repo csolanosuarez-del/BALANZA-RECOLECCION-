@@ -226,7 +226,7 @@ const byId = id => document.getElementById(id);
   $('src').textContent=`Datos del ${toIso(all[0])} al ${toIso(mx)} · ${N.toLocaleString(LOC)} viajes · cargados ${data.gen.replace("T"," ").slice(0,16)} · panel v66`;
   S.dataMin=all[0];S.dataMax=mx;dtDefault();drawDT();
   {const g=new Date(data.gen+'Z');S.open=!isNaN(g)&&ser(g.getFullYear(),g.getMonth(),g.getDate())<=mx}
-}
+
 function opts(sel,list,all,keepSorted){
   const ix=list.map((v,i)=>i);if(keepSorted)ix.sort((a,b)=>String(list[a]).localeCompare(String(list[b]),'es',{numeric:true}));
   sel.innerHTML=`<option value="-1">${all}</option>`+ix.map(i=>`<option value="${i}">${esc(list[i]||'(vacío)')}</option>`).join('');
