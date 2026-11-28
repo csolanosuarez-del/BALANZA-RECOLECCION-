@@ -677,9 +677,9 @@ function initUI(){
   ['fSrv','fProv','fTr','fZona','fTc','fSec','fFr'].forEach(id=>$(id).addEventListener('change',render));
   $('fReset').onclick=()=>{dtDefault();drawDT();['fSrv','fProv','fTr','fZona','fTc','fSec','fFr'].forEach(id=>$(id).value='-1');render()};
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>LASTA&&renderMap(LASTA),150)});
-  $('dtf').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const s=DT[b.dataset.k],v=+b.dataset.v;s.has(v)?s.delete(v):s.add(v);b.setAttribute('aria-pressed',s.has(v));if(b.dataset.k==='d')$('ddBtn').firstChild.textContent=ddTxt();if((b.dataset.k==='m'||b.dataset.k==='y')&&s.has(v)&&ymFix(b.dataset.k,v)){const op=$('ddD')&&$('ddD').classList.contains('open');drawDT();if(op&&$('ddD'))$('ddD').classList.add('open')}render()});
-  $('dtf').addEventListener('click',e=>{if(e.target.closest('#ddBtn')){e.stopPropagation();$('ddD').classList.toggle('open');}else if(e.target.closest('#ddClr')){e.stopPropagation();DT.d.clear();drawDT();$('ddD').classList.add('open');render();}});
-  document.addEventListener('click',e=>{const d=$('ddD');if(d&&!e.target.closest('#ddD'))d.classList.remove('open')});
+  $('dtf').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const s=DT[b.dataset.k],v=b.dataset.k==='d'?Number(b.dataset.v):b.dataset.v;if(!s)return;s.has(v)?s.delete(v):s.add(v);b.setAttribute('aria-pressed',s.has(v));if(b.dataset.k==='d'){$('ddBtn').firstChild.textContent=ddTxt();}else if(b.dataset.k==='m'&&!DT.m.size){DT.w.clear();DT.d.clear();}else if(b.dataset.k==='y'&&!DT.y.size){DT.m.clear();DT.w.clear();DT.d.clear();}drawDT();render();});
+$('dtf').addEventListener('click',e=>{if(e.target.closest('#ddBtn')){e.stopPropagation();$('ddD').classList.toggle('open');}else if(e.target.closest('#ddClr')){e.stopPropagation();DT.d.clear();drawDT();$('ddD').classList.add('open');render();}});
+document.addEventListener('click',e=>{const d=$('ddD');if(d&&!e.target.closest('#ddD'))d.classList.remove('open');});
   $('fileIn').addEventListener('change',onFile);
 }
 
