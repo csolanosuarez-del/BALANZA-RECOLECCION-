@@ -677,50 +677,7 @@ function initUI(){
   ['fSrv','fProv','fTr','fZona','fTc','fSec','fFr'].forEach(id=>$(id).addEventListener('change',render));
   $('fReset').onclick=()=>{dtDefault();drawDT();['fSrv','fProv','fTr','fZona','fTc','fSec','fFr'].forEach(id=>$(id).value='-1');render()};
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>LASTA&&renderMap(LASTA),150)});
-  $('dtf').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const s=DT[b.dataset.k],v=b.dataset.k==='d'?Number(b.dataset.v):b.dataset.v;if(!s)return;s.has(v)?s.delete(v):s.add(v);b.setAttribute('aria-pressed',s.has(v));if(b.dataset.k==='d'){$('ddBtn').firstChild.textContent=ddTxt();}else if(b.dataset.k==='m'&&!DT.m.size){DT.w.clear();DT.d.clear();}else if(b.dataset.k==='y'&&!DT.y.size){DT.m.clear();DT.w.clear();DT.d.clear();}drawDT();render();});
-$('dtf').addEventListener('click',e=>{if(e.target.closest('#ddBtn')){e.stopPropagation();$('ddD').classList.toggle('open');}else if(e.target.closest('#ddClr')){e.stopPropagation();DT.d.clear();drawDT();$('ddD').classList.add('open');render();}});
-document.addEventListener('click',e=>{const d=$('ddD');if(d&&!e.target.closest('#ddD'))d.classList.remove('open');});
-  const btn = e.target.closest('#ddBtn');
-  const clr = e.target.closest('#ddClr');
-  const dayBtn = e.target.closest('button[data-k]');
-
-  if (btn) {
-    e.stopPropagation();
-    dd?.classList.toggle('open');
-    return;
-  }
-
-  if (clr) {
-    e.stopPropagation();
-    DT.d.clear();
-    drawDT();
-    dd?.classList.add('open');
-    render();
-    return;
-  }
-
-  if (dayBtn) {
-    e.stopPropagation();
-    const k = dayBtn.dataset.k;
-    const s = DT[k];
-    const v = k === 'd' ? Number(dayBtn.dataset.v) : dayBtn.dataset.v;
-    if (!s) return;
-    s.has(v) ? s.delete(v) : s.add(v);
-    dayBtn.setAttribute('aria-pressed', s.has(v));
-    if (k === 'd') {
-      const ddBtn = byId('ddBtn');
-      if (ddBtn?.firstChild) ddBtn.firstChild.textContent = ddTxt();
-    } else if (k === 'm' && !DT.m.size) {
-      DT.w.clear();
-      DT.d.clear();
-    } else if (k === 'y' && !DT.y.size) {
-      DT.m.clear();
-      DT.w.clear();
-      DT.d.clear();
-   drawDT();
-    render();
-  }
-});
+  
 document.addEventListener('click', e => {
   const d = byId('ddD');
   if (d && !e.target.closest('#ddD')) d.classList.remove('open');
