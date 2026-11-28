@@ -717,8 +717,7 @@ document.addEventListener('click',e=>{const d=$('ddD');if(d&&!e.target.closest('
       DT.m.clear();
       DT.w.clear();
       DT.d.clear();
-    }
-    drawDT();
+   drawDT();
     render();
   }
 });
@@ -726,8 +725,7 @@ document.addEventListener('click', e => {
   const d = byId('ddD');
   if (d && !e.target.closest('#ddD')) d.classList.remove('open');
 });
-  $('fileIn').addEventListener('change',onFile);
-}
+$('fileIn').addEventListener('change', onFile);
 
 // ---------- carga de Excel
 function enc(rows,idx,name){const m=new Map(),dict=[],out=new Array(rows.length);
