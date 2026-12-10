@@ -272,9 +272,18 @@ function calcRange(){
   const m0=ms?Math.min(...ms):0,m1=ms?Math.max(...ms):11;
   S.from=Math.max(S.dataMin,ser(y0,m0,1));S.to=Math.min(S.dataMax,ser(y1,m1+1,1)-1);
   if(S.to<S.from){S.from=S.dataMin;S.to=S.dataMax}
-  OKD=new Uint8Array(S.dataMax-S.dataMin+1);
+OKD=new Uint8Array(S.dataMax-S.dataMin+1);
+let anyOK=false;
+for(let d=S.dataMin;d<=S.dataMax;d++){const o=ymd(d),w=(((d-25569)+3)%7+7)%7;
+  const ok=(!DT.y.size||DT.y.has(o.y))&&(!DT.m.size||DT.m.has(o.m))&&(!DT.w.size||DT.w.has(w))&&(!DT.d.size||DT.d.has(o.d))?1:0;
+  OKD[d-S.dataMin]=ok;if(ok)anyOK=true}
+if(!anyOK){
+  dtDefault();
   for(let d=S.dataMin;d<=S.dataMax;d++){const o=ymd(d),w=(((d-25569)+3)%7+7)%7;
-    OKD[d-S.dataMin]=(!DT.y.size||DT.y.has(o.y))&&(!DT.m.size||DT.m.has(o.m))&&(!DT.w.size||DT.w.has(w))&&(!DT.d.size||DT.d.has(o.d))?1:0}
+    OKD[d-S.dataMin]=((!DT.y.size||DT.y.has(o.y))&&(!DT.m.size||DT.m.has(o.m))&&(!DT.w.size||DT.w.has(w))&&(!DT.d.size||DT.d.has(o.d)))?1:0}
+  const defO=ymd(S.dataMax);
+  S.from=Math.max(S.dataMin,ser(defO.y,defO.m,1));
+  S.to=Math.min(S.dataMax,ser(defO.y,defO.m+1,1)-1);
 }
 const ddTxt=()=>DT.d.size?[...DT.d].sort((a,b)=>a-b).join(', '):'Todos';
 function getAvailDays(){
@@ -306,10 +315,17 @@ function drawDT(){
 }
 function ymOK(){for(let d=S.dataMin;d<=S.dataMax;d++){const o=ymd(d);if((!DT.y.size||DT.y.has(o.y))&&(!DT.m.size||DT.m.has(o.m)))return true}return false}
 function ymFix(k,v){
-  if(k==='m'){const ys=new Set();let ok=!DT.y.size;for(let d=S.dataMin;d<=S.dataMax;d++){const o=ymd(d);if(o.m===v){ys.add(o.y);if(DT.y.has(o.y))ok=true}}
-    if(ok)return false;ys.forEach(y=>DT.y.add(y));return true}
+  if(k==='m'){
+    const ys=new Set();let ok=!DT.y.size;
+    for(let d=S.dataMin;d<=S.dataMax;d++){const o=ymd(d);if(o.m===v){ys.add(o.y);if(DT.y.has(o.y))ok=true}}
+    if(ok)return false;
+    ys.forEach(y=>DT.y.add(y));return true;
+  }
   if(ymOK())return false;
-  DT.m=new Set();return true}
+  const defO=ymd(S.dataMax);
+  DT.m=new Set([defO.m]);
+  return true;
+}
 function dtDefault(){const o=ymd(S.dataMax);DT.y=new Set([o.y]);DT.m=new Set([o.m]);DT.w=new Set();DT.d=new Set()}
 function readFilters(){
   S.srv=+$('fSrv').value;S.prov=+$('fProv').value;S.tr=+$('fTr').value;S.zona=+$('fZona').value;S.tc=+$('fTc').value;S.sec=+$('fSec').value;S.fr=+$('fFr').value;
@@ -404,7 +420,7 @@ function cascade(){
     let reset=false;
     FILT.forEach((f,k)=>{const sel=S[f[1]];if(sel>=0&&!sets[k].has(sel)){$(f[0]).value='-1';S[f[1]]=-1;reset=true}});
     if(reset)continue;
-    FILT.forEach((f,k)=>{[...$(f[0]).options].forEach(o=>{const v=+o.value;const ok=v<0||sets[k].has(v);o.disabled=!ok;o.hidden=!ok})});
+    FILT.forEach((f,k)=>{const emptySet=sets[k].size===0;[...$(f[0]).options].forEach(o=>{const v=+o.value;const ok=emptySet||v<0||sets[k].has(v);o.disabled=!ok;o.hidden=!ok})});
     return;
   }
 }
