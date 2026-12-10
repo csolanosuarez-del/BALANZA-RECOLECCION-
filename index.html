@@ -306,10 +306,16 @@ function drawDT(){
 }
 function ymOK(){for(let d=S.dataMin;d<=S.dataMax;d++){const o=ymd(d);if((!DT.y.size||DT.y.has(o.y))&&(!DT.m.size||DT.m.has(o.m)))return true}return false}
 function ymFix(k,v){
-  if(k==='m'){const ys=new Set();let ok=!DT.y.size;for(let d=S.dataMin;d<=S.dataMax;d++){const o=ymd(d);if(o.m===v){ys.add(o.y);if(DT.y.has(o.y))ok=true}}
-    if(ok)return false;ys.forEach(y=>DT.y.add(y));return true}
+  if(k==='m'){
+    if(DT.y.size) return false;
+    const ys=new Set();
+    for(let d=S.dataMin;d<=S.dataMax;d++){const o=ymd(d);if(o.m===v)ys.add(o.y)}
+    ys.forEach(y=>DT.y.add(y));
+    return ys.size>0;
+  }
   if(ymOK())return false;
-  DT.m=new Set();return true}
+  DT.m=new Set();return true;
+}
 function dtDefault(){const o=ymd(S.dataMax);DT.y=new Set([o.y]);DT.m=new Set([o.m]);DT.w=new Set();DT.d=new Set()}
 function readFilters(){
   S.srv=+$('fSrv').value;S.prov=+$('fProv').value;S.tr=+$('fTr').value;S.zona=+$('fZona').value;S.tc=+$('fTc').value;S.sec=+$('fSec').value;S.fr=+$('fFr').value;
