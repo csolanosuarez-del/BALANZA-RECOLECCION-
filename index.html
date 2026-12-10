@@ -111,18 +111,68 @@ td{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .mx td.t{padding-left:8px;font-weight:600;text-align:right}.mx td.t.bad{color:#c0392b}
 .empty{color:var(--muted);font-size:13px;padding:24px 0;text-align:center}
   @media (max-width: 768px) {
-  html, body {
-    overflow-x: hidden;
-    margin: 0;
-    padding: 0;
+  body {
+    padding-block: 14px 36px;
+    padding-left: 10px;
+    padding-right: 10px;
   }
-
   .wrap {
-    transform: scale(0.42);
-    transform-origin: top left;
-    width: 238%;
-    max-width: none !important;
-    margin: 0 !important;
+    gap: 12px;
+  }
+  h1 {
+    font-size: 20px;
+    padding-right: 76px;
+  }
+  .card {
+    padding: 12px;
+  }
+  .filters {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .filters label.f {
+    font-size: 10px;
+    letter-spacing: .03em;
+  }
+  .filters select, .filters input {
+    min-width: 0;
+    font-size: 13px;
+    padding: 6px 8px;
+  }
+  .filters #fReset {
+    grid-column: 1 / -1;
+  }
+  .dtf {
+    gap: 10px 12px;
+  }
+  .dtf button {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .dtf .pop {
+    grid-template-columns: repeat(7, 32px);
+    max-width: calc(100vw - 44px);
+  }
+  .kpis {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .kpi {
+    padding: 10px 12px;
+  }
+  .kpi .v {
+    font-size: 20px;
+  }
+  .maprow {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .rank {
+    max-height: 45vh;
   }
 }
 </style>
