@@ -1,8 +1,10 @@
-<title>Balanza de Recolección</title><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balanza de Recolección</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script>try{var w=Math.min(screen.width,innerWidth);if(w<980){document.documentElement.style.zoom=w/980}}catch(e){}</script>
 <style>
-/* Layout: filtros arriba, indicadores, mapa de sectores con ranking, rejilla de gráficos con etiquetas, tabla de v<title>Balanza de Recolección</title><script>try{var w=Math.min(screen.width,innerWidth);if(w<980){document.documentElement.style.zoom=w/980}}catch(e){}</script>ehículos */
+/* Layout: filtros arriba, indicadores, mapa de sectores con ranking, rejilla de gráficos con etiquetas, tabla de vehículos */
 :root{
   --bg:#f5f5f2; --surface:#fcfcfb; --ink:#161614; --ink2:#52514e; --muted:#76756f; --line:#e2e1dc; --grid:#ececE7; --accent:#2a78d6;
   --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --warn:#c2410c;
@@ -110,7 +112,7 @@ td{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .mx td.ok{background:#d6f0dc;color:#14532d}.mx td.no{background:#f9d0cc;color:#8e1b10;outline:2px solid #c0392b;outline-offset:-2px;font-weight:700}.mx td.ex{background:#dbe8fb;color:#1a4a8a}.mx td.off{opacity:.3}
 .mx td.t{padding-left:8px;font-weight:600;text-align:right}.mx td.t.bad{color:#c0392b}
 .empty{color:var(--muted);font-size:13px;padding:24px 0;text-align:center}
-  @media (max-width: 768px) {
+@media (max-width: 768px) {
   body {
     padding-block: 14px 36px;
     padding-left: 10px;
@@ -261,6 +263,8 @@ td{font-family:var(--mono);font-variant-numeric:tabular-nums}
   </section>
 </div>
 <div class="tip" id="tip"></div>
+
+<script>
 function render(){
   readFilters();cascade();
   const recOnly=iREC>=0;
